@@ -113,3 +113,13 @@ def _run_streamlit() -> None:
 
 if _running_in_streamlit():
     _run_streamlit()
+elif __name__ == "__main__":
+    from http.server import HTTPServer
+
+    port = int(os.getenv("PORT", "3000"))
+    srv = HTTPServer(("0.0.0.0", port), handler)
+    print(f"Bol Seva running at http://0.0.0.0:{port}", flush=True)
+    try:
+        srv.serve_forever()
+    except KeyboardInterrupt:
+        pass

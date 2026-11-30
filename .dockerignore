@@ -1,0 +1,11 @@
+virtual/
+__pycache__/
+*.pyc
+*.pyo
+.env
+.git/
+.gitignore
+path-old.json
+catalog.json
+bg.png
+*.md
