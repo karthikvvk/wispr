@@ -1,0 +1,904 @@
+{
+"/": {
+"description": "The main homepage of the Tamil Nadu Government website. Provides access to government information, leadership, departments, public services, official documents, schemes, news, citizen resources and other state government portals.",
+"children": {
+"/government/": {
+"description": "Government information section containing details about state leadership, elected representatives, the state's profile and administrative structure.",
+"children": {
+"/government/governor.php": {
+"description": "Provides information about key constitutional and executive leadership, including profiles and related information about the Governor, Chief Minister and other leadership figures, as represented on the website."
+},
+"/government/minister_list.php": {
+"description": "Displays the list of state ministers, their portfolios, responsibilities and associated government information."
+},
+"/government/17thassembly_members.php": {
+"description": "Provides information about members of the 17th Tamil Nadu Legislative Assembly, including assembly representation and member-related details."
+},
+"/government/about_tn.php": {
+"description": "Provides general information about Tamil Nadu, including the state's profile, geography, history, administration, culture and other introductory information."
+},
+"/government/department_list.php": {
+"description": "Displays the directory of Tamil Nadu Government departments. Provides department names and access to department-specific information, resources, publications and government activities."
+},
+"/government/district_list.php": {
+"description": "Displays the directory of districts in Tamil Nadu. Provides access to district-specific pages containing administrative, geographic and district-related information."
+}
+}
+},
+
+      "/departments/": {
+        "description": "Section providing access to government department information and the directory of state government departments.",
+        "children": {
+          "/departments/department_list.php": {
+            "description": "Lists the departments of the Tamil Nadu Government and provides navigation to department-specific information, departmental responsibilities and related resources."
+          }
+        }
+      },
+
+      "/districts/": {
+        "description": "Section containing information and navigation for the districts of Tamil Nadu.",
+        "children": {
+          "/districts/district_list.php": {
+            "description": "Displays a directory of Tamil Nadu districts. Each district entry links to a district-specific information page.",
+            "children": {
+              "/districts/district1.php?dt_cd=MQ==": {
+                "description": "Displays district-specific information for Ariyalur. The dt_cd parameter identifies Ariyalur in the district directory."
+              },
+              "/districts/district1.php?dt_cd=MzU=": {
+                "description": "Displays district-specific information for Chengalpattu. The dt_cd parameter identifies Chengalpattu in the district directory."
+              },
+              "/districts/district1.php?dt_cd=Mg==": {
+                "description": "Displays district-specific information for Chennai. The dt_cd parameter identifies Chennai in the district directory."
+              },
+              "/districts/district1.php?dt_cd=Mw==": {
+                "description": "Displays district-specific information for Coimbatore. The dt_cd parameter identifies Coimbatore in the district directory."
+              },
+              "/districts/district1.php?dt_cd=NA==": {
+                "description": "Displays district-specific information for Cuddalore. The dt_cd parameter identifies Cuddalore in the district directory."
+              },
+              "/districts/district1.php?dt_cd=NQ==": {
+                "description": "Displays district-specific information for Dharmapuri. The dt_cd parameter identifies Dharmapuri in the district directory."
+              },
+              "/districts/district1.php?dt_cd=Ng==": {
+                "description": "Displays district-specific information for Dindigul. The dt_cd parameter identifies Dindigul in the district directory."
+              },
+              "/districts/district1.php?dt_cd=Nw==": {
+                "description": "Displays district-specific information for Erode. The dt_cd parameter identifies Erode in the district directory."
+              },
+              "/districts/district1.php?dt_cd=MzQ=": {
+                "description": "Displays district-specific information for Kallakurichi. The dt_cd parameter identifies Kallakurichi in the district directory."
+              },
+              "/districts/district1.php?dt_cd=OA==": {
+                "description": "Displays district-specific information for Kancheepuram. The dt_cd parameter identifies Kancheepuram in the district directory."
+              },
+              "/districts/district1.php?dt_cd=OQ==": {
+                "description": "Displays district-specific information for Kanniyakumari. The dt_cd parameter identifies Kanniyakumari in the district directory."
+              },
+              "/districts/district1.php?dt_cd=MTA=": {
+                "description": "Displays district-specific information for Karur. The dt_cd parameter identifies Karur in the district directory."
+              },
+              "/districts/district1.php?dt_cd=MTE=": {
+                "description": "Displays district-specific information for Krishnagiri. The dt_cd parameter identifies Krishnagiri in the district directory."
+              },
+              "/districts/district1.php?dt_cd=MTI=": {
+                "description": "Displays district-specific information for Madurai. The dt_cd parameter identifies Madurai in the district directory."
+              },
+              "/districts/district1.php?dt_cd=Mzg=": {
+                "description": "Displays district-specific information for Mayiladuthurai. The dt_cd parameter identifies Mayiladuthurai in the district directory."
+              },
+              "/districts/district1.php?dt_cd=MTM=": {
+                "description": "Displays district-specific information for Nagapattinam. The dt_cd parameter identifies Nagapattinam in the district directory."
+              },
+              "/districts/district1.php?dt_cd=MTQ=": {
+                "description": "Displays district-specific information for Namakkal. The dt_cd parameter identifies Namakkal in the district directory."
+              },
+              "/districts/district1.php?dt_cd=MTU=": {
+                "description": "Displays district-specific information for Perambalur. The dt_cd parameter identifies Perambalur in the district directory."
+              },
+              "/districts/district1.php?dt_cd=MTY=": {
+                "description": "Displays district-specific information for Pudukkottai. The dt_cd parameter identifies Pudukkottai in the district directory."
+              },
+              "/districts/district1.php?dt_cd=MTc=": {
+                "description": "Displays district-specific information for Ramanathapuram. The dt_cd parameter identifies Ramanathapuram in the district directory."
+              },
+              "/districts/district1.php?dt_cd=Mzc=": {
+                "description": "Displays district-specific information for Ranipet. The dt_cd parameter identifies Ranipet in the district directory."
+              },
+              "/districts/district1.php?dt_cd=MTg=": {
+                "description": "Displays district-specific information for Salem. The dt_cd parameter identifies Salem in the district directory."
+              },
+              "/districts/district1.php?dt_cd=MTk=": {
+                "description": "Displays district-specific information for Sivaganga. The dt_cd parameter identifies Sivaganga in the district directory."
+              },
+              "/districts/district1.php?dt_cd=MzM=": {
+                "description": "Displays district-specific information for Tenkasi. The dt_cd parameter identifies Tenkasi in the district directory."
+              },
+              "/districts/district1.php?dt_cd=MjA=": {
+                "description": "Displays district-specific information for Thanjavur. The dt_cd parameter identifies Thanjavur in the district directory."
+              },
+              "/districts/district1.php?dt_cd=MjI=": {
+                "description": "Displays district-specific information for Theni. The dt_cd parameter identifies Theni in the district directory."
+              },
+              "/districts/district1.php?dt_cd=MjE=": {
+                "description": "Displays district-specific information for The Nilgiris. The dt_cd parameter identifies The Nilgiris in the district directory."
+              },
+              "/districts/district1.php?dt_cd=Mjk=": {
+                "description": "Displays district-specific information for Thoothukudi. The dt_cd parameter identifies Thoothukudi in the district directory."
+              },
+              "/districts/district1.php?dt_cd=Mjc=": {
+                "description": "Displays district-specific information for Tiruchirappalli. The dt_cd parameter identifies Tiruchirappalli in the district directory."
+              },
+              "/districts/district1.php?dt_cd=MjY=": {
+                "description": "Displays district-specific information for Tirunelveli. The dt_cd parameter identifies Tirunelveli in the district directory."
+              },
+              "/districts/district1.php?dt_cd=MzY=": {
+                "description": "Displays district-specific information for Tirupathur. The dt_cd parameter identifies Tirupathur in the district directory."
+              },
+              "/districts/district1.php?dt_cd=Mjg=": {
+                "description": "Displays district-specific information for Tiruppur. The dt_cd parameter identifies Tiruppur in the district directory."
+              },
+              "/districts/district1.php?dt_cd=MjM=": {
+                "description": "Displays district-specific information for Tiruvallur. The dt_cd parameter identifies Tiruvallur in the district directory."
+              },
+              "/districts/district1.php?dt_cd=MjQ=": {
+                "description": "Displays district-specific information for Tiruvannamalai. The dt_cd parameter identifies Tiruvannamalai in the district directory."
+              },
+              "/districts/district1.php?dt_cd=MjU=": {
+                "description": "Displays district-specific information for Tiruvarur. The dt_cd parameter identifies Tiruvarur in the district directory."
+              },
+              "/districts/district1.php?dt_cd=MzA=": {
+                "description": "Displays district-specific information for Vellore. The dt_cd parameter identifies Vellore in the district directory."
+              },
+              "/districts/district1.php?dt_cd=MzE=": {
+                "description": "Displays district-specific information for Viluppuram. The dt_cd parameter identifies Viluppuram in the district directory."
+              },
+              "/districts/district1.php?dt_cd=MzI=": {
+                "description": "Displays district-specific information for Virudhunagar. The dt_cd parameter identifies Virudhunagar in the district directory."
+              }
+            }
+          }
+        }
+      },
+
+      "/documents/": {
+        "description": "Central repository for government publications, official orders, policy documents, rules, announcements, notifications, forms, citizen charters and other government records.",
+        "children": {
+          "/documents/godept_list.php": {
+            "description": "Displays a departmental directory for accessing government orders. Users can select a department and browse government orders published by that department, with year-based filtering.",
+            "children": {
+              "/documents/go.php?dep_id=Mg==&year=MjAyNw==": {
+                "description": "Displays government orders issued by the Agriculture - Farmers Welfare Department for the selected year 2027. The dep_id parameter identifies the department and the year parameter filters the published orders."
+              },
+              "/documents/go.php?dep_id=Mw==&year=MjAyNw==": {
+                "description": "Displays government orders issued by the Animal Husbandry, Dairying, Fisheries and Fishermen Welfare Department for the selected year 2027."
+              },
+              "/documents/go.php?dep_id=MTc=&year=MjAyNw==": {
+                "description": "Displays government orders issued by the Artificial Intelligence, Information Technology and Digital Services Department for the selected year 2027."
+              },
+              "/documents/go.php?dep_id=NA==&year=MjAyNw==": {
+                "description": "Displays government orders issued by the BC, MBC and Minorities Welfare Department for the selected year 2027."
+              },
+              "/documents/go.php?dep_id=Ng==&year=MjAyNw==": {
+                "description": "Displays government orders issued by the Commercial Taxes and Registration Department for the selected year 2027."
+              },
+              "/documents/go.php?dep_id=NQ==&year=MjAyNw==": {
+                "description": "Displays government orders issued by the Co-operation, Food and Consumer Protection Department for the selected year 2027."
+              },
+              "/documents/go.php?dep_id=Nw==&year=MjAyNw==": {
+                "description": "Displays government orders issued by the Energy Department for the selected year 2027."
+              },
+              "/documents/go.php?dep_id=OA==&year=MjAyNw==": {
+                "description": "Displays government orders issued by the Environment, Climate Change and Forests Department for the selected year 2027."
+              },
+              "/documents/go.php?dep_id=OQ==&year=MjAyNw==": {
+                "description": "Displays government orders issued by the Finance Department for the selected year 2027."
+              },
+              "/documents/go.php?dep_id=MTA=&year=MjAyNw==": {
+                "description": "Displays government orders issued by the Handlooms, Handicrafts, Textiles and Khadi Department for the selected year 2027."
+              },
+              "/documents/go.php?dep_id=MTE=&year=MjAyNw==": {
+                "description": "Displays government orders issued by the Health and Family Welfare Department for the selected year 2027."
+              },
+              "/documents/go.php?dep_id=MTI=&year=MjAyNw==": {
+                "description": "Displays government orders issued by the Higher Education Department for the selected year 2027."
+              },
+              "/documents/go.php?dep_id=MTM=&year=MjAyNw==": {
+                "description": "Displays government orders issued by the Highways and Minor Ports Department for the selected year 2027."
+              },
+              "/documents/go.php?dep_id=MTQ=&year=MjAyNw==": {
+                "description": "Displays government orders issued by the Home, Prohibition and Excise Department for the selected year 2027."
+              },
+              "/documents/go.php?dep_id=MTU=&year=MjAyNw==": {
+                "description": "Displays government orders issued by the Housing and Urban Development Department for the selected year 2027."
+              },
+              "/documents/go.php?dep_id=MjI=&year=MjAyNw==": {
+                "description": "Displays government orders issued by the Human Resources Management Department for the selected year 2027."
+              },
+              "/documents/go.php?dep_id=MTY=&year=MjAyNw==": {
+                "description": "Displays government orders issued by the Industries, Investment Promotion and Commerce Department for the selected year 2027."
+              },
+              "/documents/go.php?dep_id=MTg=&year=MjAyNw==": {
+                "description": "Displays government orders issued by the Labour Welfare and Skill Development Department for the selected year 2027."
+              },
+              "/documents/go.php?dep_id=MTk=&year=MjAyNw==": {
+                "description": "Displays government orders issued by the Law Department for the selected year 2027."
+              },
+              "/documents/go.php?dep_id=Mjk=&year=MjAyNw==": {
+                "description": "Displays government orders issued by the Micro, Small and Medium Enterprises Department for the selected year 2027."
+              },
+              "/documents/go.php?dep_id=MjE=&year=MjAyNw==": {
+                "description": "Displays government orders issued by the Municipal Administration and Water Supply Department for the selected year 2027."
+              },
+              "/documents/go.php?dep_id=NDU=&year=MjAyNw==": {
+                "description": "Displays government orders issued by the Natural Resources Department for the selected year 2027."
+              },
+              "/documents/go.php?dep_id=MjM=&year=MjAyNw==": {
+                "description": "Displays government orders issued by the Planning and Development Department for the selected year 2027."
+              },
+              "/documents/go.php?dep_id=MjQ=&year=MjAyNw==": {
+                "description": "Displays government orders issued by the Public Department for the selected year 2027."
+              },
+              "/documents/go.php?dep_id=Mzg=&year=MjAyNw==": {
+                "description": "Displays government orders issued by the Public (Elections) Department for the selected year 2027."
+              },
+              "/documents/go.php?dep_id=NDI=&year=MjAyNw==": {
+                "description": "Displays government orders issued by the Public Works Department for the selected year 2027."
+              },
+              "/documents/go.php?dep_id=MjY=&year=MjAyNw==": {
+                "description": "Displays government orders issued by the Revenue and Disaster Management Department for the selected year 2027."
+              },
+              "/documents/go.php?dep_id=Mjc=&year=MjAyNw==": {
+                "description": "Displays government orders issued by the Rural Development and Panchayat Raj Department for the selected year 2027."
+              },
+              "/documents/go.php?dep_id=Mjg=&year=MjAyNw==": {
+                "description": "Displays government orders issued by the School Education Department for the selected year 2027."
+              },
+              "/documents/go.php?dep_id=MQ==&year=MjAyNw==": {
+                "description": "Displays government orders issued by the Social Justice Department for the selected year 2027."
+              },
+              "/documents/go.php?dep_id=MzA=&year=MjAyNw==": {
+                "description": "Displays government orders issued by the Social Welfare and Women Empowerment Department for the selected year 2027."
+              },
+              "/documents/go.php?dep_id=NDE=&year=MjAyNw==": {
+                "description": "Displays government orders issued under Special Programme Implementation for the selected year 2027."
+              },
+              "/documents/go.php?dep_id=MzE=&year=MjAyNw==": {
+                "description": "Displays government orders issued by the Tamil Development and Information Department for the selected year 2027."
+              },
+              "/documents/go.php?dep_id=MzI=&year=MjAyNw==": {
+                "description": "Displays government orders issued by the Tourism, Culture and Special Initiatives Department for the selected year 2027."
+              },
+              "/documents/go.php?dep_id=MzM=&year=MjAyNw==": {
+                "description": "Displays government orders issued by the Transport Department for the selected year 2027."
+              },
+              "/documents/go.php?dep_id=NDQ=&year=MjAyNw==": {
+                "description": "Displays government orders issued by the Water Resources Department for the selected year 2027."
+              },
+              "/documents/go.php?dep_id=MzU=&year=MjAyNw==": {
+                "description": "Displays government orders issued by the Welfare of Differently Abled Persons department for the selected year 2027."
+              },
+              "/documents/go.php?dep_id=MzQ=&year=MjAyNw==": {
+                "description": "Displays government orders issued by the Youth Welfare and Sports Development Department for the selected year 2027."
+              }
+            }
+          },
+
+          "/documents/document_dept_list.php?cate_name=YWxs": {
+            "description": "Displays a departmental index for policy notes, performance budgets and related departmental documents. The cate_name parameter indicates the document category. The department listing allows users to navigate to documents for a specific department and fiscal year.",
+            "children": {
+              "/documents/document.php?dep_id=Mg==&year=MjAyNg==-MjAyNw==&cate_name=YWxs": {
+                "description": "Displays policy notes, performance budget documents and related departmental publications for the Agriculture - Farmers Welfare Department for the 2026-2027 financial year."
+              },
+              "/documents/document.php?dep_id=Mw==&year=MjAyNg==-MjAyNw==&cate_name=YWxs": {
+                "description": "Displays policy notes, performance budgets and related departmental documents for Animal Husbandry, Dairying, Fisheries and Fishermen Welfare for the 2026-2027 financial year."
+              },
+              "/documents/document.php?dep_id=MTc=&year=MjAyNg==-MjAyNw==&cate_name=YWxs": {
+                "description": "Displays policy notes, performance budgets and departmental publications for the Artificial Intelligence, Information Technology and Digital Services Department for the 2026-2027 financial year."
+              },
+              "/documents/document.php?dep_id=NA==&year=MjAyNg==-MjAyNw==&cate_name=YWxs": {
+                "description": "Displays policy notes, performance budgets and related publications for the BC, MBC and Minorities Welfare Department for the 2026-2027 financial year."
+              },
+              "/documents/document.php?dep_id=Ng==&year=MjAyNg==-MjAyNw==&cate_name=YWxs": {
+                "description": "Displays policy notes, performance budgets and related publications for the Commercial Taxes and Registration Department for the 2026-2027 financial year."
+              },
+              "/documents/document.php?dep_id=NQ==&year=MjAyNg==-MjAyNw==&cate_name=YWxs": {
+                "description": "Displays policy notes, performance budgets and related publications for the Co-operation, Food and Consumer Protection Department for the 2026-2027 financial year."
+              },
+              "/documents/document.php?dep_id=Nw==&year=MjAyNg==-MjAyNw==&cate_name=YWxs": {
+                "description": "Displays policy notes, performance budgets and related publications for the Energy Department for the 2026-2027 financial year."
+              },
+              "/documents/document.php?dep_id=OA==&year=MjAyNg==-MjAyNw==&cate_name=YWxs": {
+                "description": "Displays policy notes, performance budgets and related publications for the Environment, Climate Change and Forests Department for the 2026-2027 financial year."
+              },
+              "/documents/document.php?dep_id=OQ==&year=MjAyNg==-MjAyNw==&cate_name=YWxs": {
+                "description": "Displays policy notes, performance budgets and related publications for the Finance Department for the 2026-2027 financial year."
+              },
+              "/documents/document.php?dep_id=MTA=&year=MjAyNg==-MjAyNw==&cate_name=YWxs": {
+                "description": "Displays policy notes, performance budgets and related publications for the Handlooms, Handicrafts, Textiles and Khadi Department for the 2026-2027 financial year."
+              },
+              "/documents/document.php?dep_id=MTE=&year=MjAyNg==-MjAyNw==&cate_name=YWxs": {
+                "description": "Displays policy notes, performance budgets and related publications for the Health and Family Welfare Department for the 2026-2027 financial year."
+              },
+              "/documents/document.php?dep_id=MTI=&year=MjAyNg==-MjAyNw==&cate_name=YWxs": {
+                "description": "Displays policy notes, performance budgets and related publications for the Higher Education Department for the 2026-2027 financial year."
+              },
+              "/documents/document.php?dep_id=MTM=&year=MjAyNg==-MjAyNw==&cate_name=YWxs": {
+                "description": "Displays policy notes, performance budgets and related publications for the Highways and Minor Ports Department for the 2026-2027 financial year."
+              },
+              "/documents/document.php?dep_id=MTQ=&year=MjAyNg==-MjAyNw==&cate_name=YWxs": {
+                "description": "Displays policy notes, performance budgets and related publications for the Home, Prohibition and Excise Department for the 2026-2027 financial year."
+              },
+              "/documents/document.php?dep_id=MTU=&year=MjAyNg==-MjAyNw==&cate_name=YWxs": {
+                "description": "Displays policy notes, performance budgets and related publications for the Housing and Urban Development Department for the 2026-2027 financial year."
+              },
+              "/documents/document.php?dep_id=MjI=&year=MjAyNg==-MjAyNw==&cate_name=YWxs": {
+                "description": "Displays policy notes, performance budgets and related publications for the Human Resources Management Department for the 2026-2027 financial year."
+              },
+              "/documents/document.php?dep_id=MTY=&year=MjAyNg==-MjAyNw==&cate_name=YWxs": {
+                "description": "Displays policy notes, performance budgets and related publications for the Industries, Investment Promotion and Commerce Department for the 2026-2027 financial year."
+              },
+              "/documents/document.php?dep_id=MTg=&year=MjAyNg==-MjAyNw==&cate_name=YWxs": {
+                "description": "Displays policy notes, performance budgets and related publications for the Labour Welfare and Skill Development Department for the 2026-2027 financial year."
+              },
+              "/documents/document.php?dep_id=MTk=&year=MjAyNg==-MjAyNw==&cate_name=YWxs": {
+                "description": "Displays policy notes, performance budgets and related publications for the Law Department for the 2026-2027 financial year."
+              },
+              "/documents/document.php?dep_id=Mjk=&year=MjAyNg==-MjAyNw==&cate_name=YWxs": {
+                "description": "Displays policy notes, performance budgets and related publications for the Micro, Small and Medium Enterprises Department for the 2026-2027 financial year."
+              },
+              "/documents/document.php?dep_id=MjE=&year=MjAyNg==-MjAyNw==&cate_name=YWxs": {
+                "description": "Displays policy notes, performance budgets and related publications for the Municipal Administration and Water Supply Department for the 2026-2027 financial year."
+              },
+              "/documents/document.php?dep_id=NDU=&year=MjAyNg==-MjAyNw==&cate_name=YWxs": {
+                "description": "Displays policy notes, performance budgets and related publications for the Natural Resources Department for the 2026-2027 financial year."
+              },
+              "/documents/document.php?dep_id=MjM=&year=MjAyNg==-MjAyNw==&cate_name=YWxs": {
+                "description": "Displays policy notes, performance budgets and related publications for the Planning and Development Department for the 2026-2027 financial year."
+              },
+              "/documents/document.php?dep_id=MjQ=&year=MjAyNg==-MjAyNw==&cate_name=YWxs": {
+                "description": "Displays policy notes, performance budgets and related publications for the Public Department for the 2026-2027 financial year."
+              },
+              "/documents/document.php?dep_id=Mzg=&year=MjAyNg==-MjAyNw==&cate_name=YWxs": {
+                "description": "Displays policy notes, performance budgets and related publications for the Public (Elections) Department for the 2026-2027 financial year."
+              },
+              "/documents/document.php?dep_id=NDI=&year=MjAyNg==-MjAyNw==&cate_name=YWxs": {
+                "description": "Displays policy notes, performance budgets and related publications for the Public Works Department for the 2026-2027 financial year."
+              },
+              "/documents/document.php?dep_id=MjY=&year=MjAyNg==-MjAyNw==&cate_name=YWxs": {
+                "description": "Displays policy notes, performance budgets and related publications for the Revenue and Disaster Management Department for the 2026-2027 financial year."
+              },
+              "/documents/document.php?dep_id=Mjc=&year=MjAyNg==-MjAyNw==&cate_name=YWxs": {
+                "description": "Displays policy notes, performance budgets and related publications for the Rural Development and Panchayat Raj Department for the 2026-2027 financial year."
+              },
+              "/documents/document.php?dep_id=Mjg=&year=MjAyNg==-MjAyNw==&cate_name=YWxs": {
+                "description": "Displays policy notes, performance budgets and related publications for the School Education Department for the 2026-2027 financial year."
+              },
+              "/documents/document.php?dep_id=MQ==&year=MjAyNg==-MjAyNw==&cate_name=YWxs": {
+                "description": "Displays policy notes, performance budgets and related publications for the Social Justice Department for the 2026-2027 financial year."
+              },
+              "/documents/document.php?dep_id=MzA=&year=MjAyNg==-MjAyNw==&cate_name=YWxs": {
+                "description": "Displays policy notes, performance budgets and related publications for the Social Welfare and Women Empowerment Department for the 2026-2027 financial year."
+              },
+              "/documents/document.php?dep_id=NDE=&year=MjAyNg==-MjAyNw==&cate_name=YWxs": {
+                "description": "Displays policy notes, performance budgets and related publications for Special Programme Implementation for the 2026-2027 financial year."
+              },
+              "/documents/document.php?dep_id=MzE=&year=MjAyNg==-MjAyNw==&cate_name=YWxs": {
+                "description": "Displays policy notes, performance budgets and related publications for the Tamil Development and Information Department for the 2026-2027 financial year."
+              },
+              "/documents/document.php?dep_id=MzI=&year=MjAyNg==-MjAyNw==&cate_name=YWxs": {
+                "description": "Displays policy notes, performance budgets and related publications for the Tourism, Culture and Special Initiatives Department for the 2026-2027 financial year."
+              },
+              "/documents/document.php?dep_id=MzM=&year=MjAyNg==-MjAyNw==&cate_name=YWxs": {
+                "description": "Displays policy notes, performance budgets and related publications for the Transport Department for the 2026-2027 financial year."
+              },
+              "/documents/document.php?dep_id=NDQ=&year=MjAyNg==-MjAyNw==&cate_name=YWxs": {
+                "description": "Displays policy notes, performance budgets and related publications for the Water Resources Department for the 2026-2027 financial year."
+              },
+              "/documents/document.php?dep_id=MzU=&year=MjAyNg==-MjAyNw==&cate_name=YWxs": {
+                "description": "Displays policy notes, performance budgets and related publications for the Welfare of Differently Abled Persons department for the 2026-2027 financial year."
+              },
+              "/documents/document.php?dep_id=MzQ=&year=MjAyNg==-MjAyNw==&cate_name=YWxs": {
+                "description": "Displays policy notes, performance budgets and related publications for the Youth Welfare and Sports Development Department for the 2026-2027 financial year."
+              }
+            }
+          },
+
+          "/documents/rules.php": {
+            "description": "Provides access to government rules and regulations maintained by individual departments. The page presents a department-wise index that allows users to view relevant departmental rules.",
+            "children": {
+              "/documents/rulesviewer.php?dep_id=Mg==": {
+                "description": "Displays rules and regulations associated with the Agriculture - Farmers Welfare Department."
+              },
+              "/documents/rulesviewer.php?dep_id=Mw==": {
+                "description": "Displays rules and regulations associated with the Animal Husbandry, Dairying, Fisheries and Fishermen Welfare Department."
+              },
+              "/documents/rulesviewer.php?dep_id=NA==": {
+                "description": "Displays rules and regulations associated with the BC, MBC and Minorities Welfare Department."
+              },
+              "/documents/rulesviewer.php?dep_id=Nw==": {
+                "description": "Displays rules and regulations associated with the Energy Department."
+              },
+              "/documents/rulesviewer.php?dep_id=OA==": {
+                "description": "Displays rules and regulations associated with the Environment, Climate Change and Forests Department."
+              },
+              "/documents/rulesviewer.php?dep_id=OQ==": {
+                "description": "Displays rules and regulations associated with the Finance Department."
+              },
+              "/documents/rulesviewer.php?dep_id=MTA=": {
+                "description": "Displays rules and regulations associated with the Handlooms, Handicrafts, Textiles and Khadi Department."
+              },
+              "/documents/rulesviewer.php?dep_id=MTE=": {
+                "description": "Displays rules and regulations associated with the Health and Family Welfare Department."
+              },
+              "/documents/rulesviewer.php?dep_id=MTI=": {
+                "description": "Displays rules and regulations associated with the Higher Education Department."
+              },
+              "/documents/rulesviewer.php?dep_id=MTQ=": {
+                "description": "Displays rules and regulations associated with the Home, Prohibition and Excise Department."
+              },
+              "/documents/rulesviewer.php?dep_id=MTU=": {
+                "description": "Displays rules and regulations associated with the Housing and Urban Development Department."
+              },
+              "/documents/rulesviewer.php?dep_id=MjI=": {
+                "description": "Displays rules and regulations associated with the Human Resources Management Department."
+              },
+              "/documents/rulesviewer.php?dep_id=MTg=": {
+                "description": "Displays rules and regulations associated with the Labour Welfare and Skill Development Department."
+              },
+              "/documents/rulesviewer.php?dep_id=MTk=": {
+                "description": "Displays rules and regulations associated with the Law Department."
+              },
+              "/documents/rulesviewer.php?dep_id=Mjk=": {
+                "description": "Displays rules and regulations associated with the Micro, Small and Medium Enterprises Department."
+              },
+              "/documents/rulesviewer.php?dep_id=NDU=": {
+                "description": "Displays rules and regulations associated with the Natural Resources Department."
+              },
+              "/documents/rulesviewer.php?dep_id=MjM=": {
+                "description": "Displays rules and regulations associated with the Planning and Development Department."
+              },
+              "/documents/rulesviewer.php?dep_id=MjQ=": {
+                "description": "Displays rules and regulations associated with the Public Department."
+              },
+              "/documents/rulesviewer.php?dep_id=NDI=": {
+                "description": "Displays rules and regulations associated with the Public Works Department."
+              },
+              "/documents/rulesviewer.php?dep_id=MjY=": {
+                "description": "Displays rules and regulations associated with the Revenue and Disaster Management Department."
+              },
+              "/documents/rulesviewer.php?dep_id=MQ==": {
+                "description": "Displays rules and regulations associated with the Social Justice Department."
+              },
+              "/documents/rulesviewer.php?dep_id=MzA=": {
+                "description": "Displays rules and regulations associated with the Social Welfare and Women Empowerment Department."
+              },
+              "/documents/rulesviewer.php?dep_id=MzE=": {
+                "description": "Displays rules and regulations associated with the Tamil Development and Information Department."
+              },
+              "/documents/rulesviewer.php?dep_id=MzI=": {
+                "description": "Displays rules and regulations associated with the Tourism, Culture and Special Initiatives Department."
+              },
+              "/documents/rulesviewer.php?dep_id=MzM=": {
+                "description": "Displays rules and regulations associated with the Transport Department."
+              },
+              "/documents/rulesviewer.php?dep_id=MzU=": {
+                "description": "Displays rules and regulations associated with the Welfare of Differently Abled Persons department."
+              },
+              "/documents/rulesviewer.php?dep_id=MzQ=": {
+                "description": "Displays rules and regulations associated with the Youth Welfare and Sports Development Department."
+              }
+            }
+          },
+
+          "/documents/announcements.php": {
+            "description": "Provides a department-wise directory of government announcements. Users can select a department to view announcements, notices and updates published by that department.",
+            "children": {
+              "/documents/announcements.php?dep_id=Mg==": {
+                "description": "Lists announcements published by the Agriculture - Farmers Welfare Department."
+              },
+              "/documents/announcements.php?dep_id=Mw==": {
+                "description": "Lists announcements published by the Animal Husbandry, Dairying, Fisheries and Fishermen Welfare Department."
+              },
+              "/documents/announcements.php?dep_id=MTc=": {
+                "description": "Lists announcements published by the Artificial Intelligence, Information Technology and Digital Services Department."
+              },
+              "/documents/announcements.php?dep_id=NA==": {
+                "description": "Lists announcements published by the BC, MBC and Minorities Welfare Department."
+              },
+              "/documents/announcements.php?dep_id=Ng==": {
+                "description": "Lists announcements published by the Commercial Taxes and Registration Department."
+              },
+              "/documents/announcements.php?dep_id=NQ==": {
+                "description": "Lists announcements published by the Co-operation, Food and Consumer Protection Department."
+              },
+              "/documents/announcements.php?dep_id=Nw==": {
+                "description": "Lists announcements published by the Energy Department."
+              },
+              "/documents/announcements.php?dep_id=OA==": {
+                "description": "Lists announcements published by the Environment, Climate Change and Forests Department."
+              },
+              "/documents/announcements.php?dep_id=OQ==": {
+                "description": "Lists announcements published by the Finance Department."
+              },
+              "/documents/announcements.php?dep_id=MTA=": {
+                "description": "Lists announcements published by the Handlooms, Handicrafts, Textiles and Khadi Department."
+              },
+              "/documents/announcements.php?dep_id=MTE=": {
+                "description": "Lists announcements published by the Health and Family Welfare Department."
+              },
+              "/documents/announcements.php?dep_id=MTI=": {
+                "description": "Lists announcements published by the Higher Education Department."
+              },
+              "/documents/announcements.php?dep_id=MTM=": {
+                "description": "Lists announcements published by the Highways and Minor Ports Department."
+              },
+              "/documents/announcements.php?dep_id=MTQ=": {
+                "description": "Lists announcements published by the Home, Prohibition and Excise Department."
+              },
+              "/documents/announcements.php?dep_id=MTU=": {
+                "description": "Lists announcements published by the Housing and Urban Development Department."
+              },
+              "/documents/announcements.php?dep_id=MjI=": {
+                "description": "Lists announcements published by the Human Resources Management Department."
+              },
+              "/documents/announcements.php?dep_id=MTY=": {
+                "description": "Lists announcements published by the Industries, Investment Promotion and Commerce Department."
+              },
+              "/documents/announcements.php?dep_id=MTg=": {
+                "description": "Lists announcements published by the Labour Welfare and Skill Development Department."
+              },
+              "/documents/announcements.php?dep_id=MTk=": {
+                "description": "Lists announcements published by the Law Department."
+              },
+              "/documents/announcements.php?dep_id=Mjk=": {
+                "description": "Lists announcements published by the Micro, Small and Medium Enterprises Department."
+              },
+              "/documents/announcements.php?dep_id=MjE=": {
+                "description": "Lists announcements published by the Municipal Administration and Water Supply Department."
+              },
+              "/documents/announcements.php?dep_id=NDU=": {
+                "description": "Lists announcements published by the Natural Resources Department."
+              },
+              "/documents/announcements.php?dep_id=MjM=": {
+                "description": "Lists announcements published by the Planning and Development Department."
+              },
+              "/documents/announcements.php?dep_id=MjQ=": {
+                "description": "Lists announcements published by the Public Department."
+              },
+              "/documents/announcements.php?dep_id=NDI=": {
+                "description": "Lists announcements published by the Public Works Department."
+              },
+              "/documents/announcements.php?dep_id=MjY=": {
+                "description": "Lists announcements published by the Revenue and Disaster Management Department."
+              },
+              "/documents/announcements.php?dep_id=Mjc=": {
+                "description": "Lists announcements published by the Rural Development and Panchayat Raj Department."
+              },
+              "/documents/announcements.php?dep_id=Mjg=": {
+                "description": "Lists announcements published by the School Education Department."
+              },
+              "/documents/announcements.php?dep_id=MQ==": {
+                "description": "Lists announcements published by the Social Justice Department."
+              },
+              "/documents/announcements.php?dep_id=MzA=": {
+                "description": "Lists announcements published by the Social Welfare and Women Empowerment Department."
+              },
+              "/documents/announcements.php?dep_id=NDE=": {
+                "description": "Lists announcements published under Special Programme Implementation."
+              },
+              "/documents/announcements.php?dep_id=MzE=": {
+                "description": "Lists announcements published by the Tamil Development and Information Department."
+              },
+              "/documents/announcements.php?dep_id=MzI=": {
+                "description": "Lists announcements published by the Tourism, Culture and Special Initiatives Department."
+              },
+              "/documents/announcements.php?dep_id=MzM=": {
+                "description": "Lists announcements published by the Transport Department."
+              },
+              "/documents/announcements.php?dep_id=NDQ=": {
+                "description": "Lists announcements published by the Water Resources Department."
+              },
+              "/documents/announcements.php?dep_id=MzU=": {
+                "description": "Lists announcements published by the Welfare of Differently Abled Persons department."
+              },
+              "/documents/announcements.php?dep_id=MzQ=": {
+                "description": "Lists announcements published by the Youth Welfare and Sports Development Department."
+              }
+            }
+          },
+
+          "/documents/circular_notifications_dept_list.php": {
+            "description": "Displays the departmental directory for circulars and notifications. The page provides access to departmental circulars, official notifications and administrative updates, generally filtered by department and publication year.",
+            "children": {
+              "/documents/circular_and_notifications.php?dep_id=MTY=&year=MjAyNg==": {
+                "description": "Displays circulars and notifications published by the Industries, Investment Promotion and Commerce Department for 2026."
+              },
+              "/documents/circular_and_notifications.php?dep_id=MTk=&year=MjAyNg==": {
+                "description": "Displays circulars and notifications published by the Law Department for 2026."
+              },
+              "/documents/circular_and_notifications.php?dep_id=MjQ=&year=MjAyNg==": {
+                "description": "Displays circulars and notifications published by the Public Department for 2026."
+              },
+              "/documents/circular_and_notifications.php?dep_id=NDI=&year=MjAyNg==": {
+                "description": "Displays circulars and notifications published by the Public Works Department for 2026."
+              },
+              "/documents/circular_and_notifications.php?dep_id=MjY=&year=MjAyNg==": {
+                "description": "Displays circulars and notifications published by the Revenue and Disaster Management Department for 2026."
+              }
+            }
+          },
+
+          "/documents/anndept_list.php": {
+            "description": "Provides access to department-wise government announcements and departmental notices."
+          },
+
+          "/documents/act_ordinances.php": {
+            "description": "Provides access to government acts, ordinances and related legislative documents and publications."
+          },
+
+          "/documents/document_dept_list.php?cate_name=citz": {
+            "description": "Displays a department-wise directory of Citizen Charters. Citizen Charters describe departmental service commitments, service standards, processes, responsibilities and citizen-facing expectations."
+          },
+
+          "/documents/formdept_list.php": {
+            "description": "Displays a directory of departments that publish government forms. Allows users to select a department and access forms associated with that department.",
+            "children": {
+              "/documents/form_view.php?dep_id=MTc=": {
+                "description": "Displays forms associated with the Artificial Intelligence, Information Technology and Digital Services Department."
+              },
+              "/documents/form_view.php?dep_id=NA==": {
+                "description": "Displays forms associated with the BC, MBC and Minorities Welfare Department."
+              },
+              "/documents/form_view.php?dep_id=MTE=": {
+                "description": "Displays forms associated with the Health and Family Welfare Department."
+              },
+              "/documents/form_view.php?dep_id=MQ==": {
+                "description": "Displays forms associated with the Social Justice Department."
+              },
+              "/documents/form_view.php?dep_id=MzU=": {
+                "description": "Displays forms associated with the Welfare of Differently Abled Persons department."
+              }
+            }
+          },
+
+          "/documents/grievances.php": {
+            "description": "Provides a directory of grievance redressal portals and complaint mechanisms operated by Tamil Nadu government departments, agencies, public authorities and relevant national government organizations.",
+            "children": {
+              "https://chennaimetrowater.in/login.html": {
+                "description": "External grievance portal for Chennai Metropolitan Water Supply and Sewage Board. Provides access to complaint-related services and grievance submission facilities for water supply and sewerage services."
+              },
+              "https://www.tnebltd.gov.in/cgrfonline/": {
+                "description": "External grievance portal for electricity-related complaints associated with the electricity utility. Provides consumers with a channel to submit and track electricity service complaints."
+              },
+              "https://cmhelpline.tnega.org/portal/ta/home": {
+                "description": "External Chief Minister in Your Constituency portal. Provides citizens with a channel to submit grievances and constituency-related petitions through the state grievance platform."
+              },
+              "http://cmcell.tn.gov.in/": {
+                "description": "External Chief Minister's Special Cell portal for online petition filing. Provides a mechanism for citizens to submit petitions to the Chief Minister's Special Cell."
+              },
+              "https://gdp.tn.gov.in/": {
+                "description": "External Petition Processing Portal. Supports the processing and management of petitions and grievances submitted through government grievance mechanisms."
+              },
+              "https://chennaicorporation.gov.in/gcc/": {
+                "description": "External portal for the Greater Chennai Corporation. Provides municipal information and access to civic services and complaint-related channels."
+              },
+              "https://consumer.tn.gov.in/": {
+                "description": "External Civil Supplies and consumer-related portal. Provides access to public information and services related to civil supplies and consumer affairs."
+              },
+              "https://shrc.tn.gov.in/": {
+                "description": "External State Human Rights Commission portal. Provides information about human rights complaints, commission activities and related grievance processes."
+              },
+              "https://persmin.gov.in/": {
+                "description": "External Ministry of Personnel, Public Grievances and Pensions portal. Provides information about personnel administration and public grievance-related services at the central government level."
+              },
+              "https://www.tn.gov.in/website_directory/2": {
+                "description": "External or cross-site directory of district administration resources. Provides access to district-level administrative websites and related information."
+              },
+              "https://www.darpg.gov.in/": {
+                "description": "External Department of Administrative Reforms and Public Grievances portal. Provides information about administrative reforms, public grievance systems and governance initiatives at the national level."
+              },
+              "http://www.cmdachennai.gov.in/contact_us.htm": {
+                "description": "External Chennai Metropolitan Development Authority contact page. Provides contact information for the metropolitan planning and development authority."
+              },
+              "https://pgportal.gov.in/": {
+                "description": "External Centralized Public Grievance Redress and Monitoring System portal. Provides a complaint submission and tracking channel for grievances related to other states and Government of India organizations."
+              },
+              "https://www.tangedco.gov.in/": {
+                "description": "External Tamil Nadu Generation and Distribution Corporation Limited portal. Provides electricity-related organizational information, consumer services and utility resources."
+              },
+              "https://tnsta.gov.in/transport/contacts.do": {
+                "description": "External transport authority contact directory. Provides information about Regional Transport Office contacts and transport administration."
+              }
+            }
+          }
+        }
+      },
+
+      "/schemes/": {
+        "description": "Section providing information about government welfare, development and public-benefit schemes implemented by Tamil Nadu government departments.",
+        "children": {
+          "/schemes/schemes.php": {
+            "description": "Provides access to government schemes and scheme-related information. Allows users to browse schemes and access details through department-specific listings.",
+            "children": {
+              "/schemes/scheme_list.php?dep_id=Mg==": {
+                "description": "Lists schemes associated with the Agriculture - Farmers Welfare Department. Provides access to agricultural and farmer welfare schemes."
+              },
+              "/schemes/scheme_list.php?dep_id=NA==": {
+                "description": "Lists schemes associated with the BC, MBC and Minorities Welfare Department. Provides access to welfare and support programmes for eligible communities."
+              },
+              "/schemes/scheme_list.php?dep_id=NQ==": {
+                "description": "Lists schemes associated with the Co-operation, Food and Consumer Protection Department."
+              },
+              "/schemes/scheme_list.php?dep_id=OQ==": {
+                "description": "Lists schemes associated with the Finance Department."
+              },
+              "/schemes/scheme_list.php?dep_id=MTA=": {
+                "description": "Lists schemes associated with the Handlooms, Handicrafts, Textiles and Khadi Department."
+              },
+              "/schemes/scheme_list.php?dep_id=MTg=": {
+                "description": "Lists schemes associated with the Labour Welfare and Skill Development Department."
+              },
+              "/schemes/scheme_list.php?dep_id=Mjk=": {
+                "description": "Lists schemes associated with the Micro, Small and Medium Enterprises Department."
+              },
+              "/schemes/scheme_list.php?dep_id=MjY=": {
+                "description": "Lists schemes associated with the Revenue and Disaster Management Department."
+              },
+              "/schemes/scheme_list.php?dep_id=MQ==": {
+                "description": "Lists schemes associated with the Social Justice Department."
+              },
+              "/schemes/scheme_list.php?dep_id=MzE=": {
+                "description": "Lists schemes associated with the Tamil Development and Information Department."
+              },
+              "/schemes/scheme_list.php?dep_id=MzI=": {
+                "description": "Lists schemes associated with the Tourism, Culture and Special Initiatives Department."
+              }
+            }
+          }
+        }
+      },
+
+      "/services/": {
+        "description": "Section providing access to online government services, public information resources, directories, employment resources, forms, grievance channels and related citizen-facing facilities.",
+        "children": {
+          "/services/services.php": {
+            "description": "Displays the available government online services and provides access to service-specific pages, applications, resources and department-operated service platforms."
+          },
+          "/services/service_list.php": {
+            "description": "Displays online services grouped by government department. Allows users to select a department and browse the online services provided by that department.",
+            "children": {
+              "/services/service_list.php?dep_id=MTc=": {
+                "description": "Lists online services associated with the Artificial Intelligence, Information Technology and Digital Services Department."
+              },
+              "/services/service_list.php?dep_id=Ng==": {
+                "description": "Lists online services associated with the Commercial Taxes and Registration Department."
+              },
+              "/services/service_list.php?dep_id=Nw==": {
+                "description": "Lists online services associated with the Energy Department."
+              },
+              "/services/service_list.php?dep_id=OA==": {
+                "description": "Lists online services associated with the Environment, Climate Change and Forests Department."
+              },
+              "/services/service_list.php?dep_id=OQ==": {
+                "description": "Lists online services associated with the Finance Department."
+              },
+              "/services/service_list.php?dep_id=MTI=": {
+                "description": "Lists online services associated with the Higher Education Department."
+              },
+              "/services/service_list.php?dep_id=MTQ=": {
+                "description": "Lists online services associated with the Home, Prohibition and Excise Department."
+              },
+              "/services/service_list.php?dep_id=MTU=": {
+                "description": "Lists online services associated with the Housing and Urban Development Department."
+              },
+              "/services/service_list.php?dep_id=MTY=": {
+                "description": "Lists online services associated with the Industries, Investment Promotion and Commerce Department."
+              },
+              "/services/service_list.php?dep_id=MTg=": {
+                "description": "Lists online services associated with the Labour Welfare and Skill Development Department."
+              },
+              "/services/service_list.php?dep_id=MTk=": {
+                "description": "Lists online services associated with the Law Department."
+              },
+              "/services/service_list.php?dep_id=MjY=": {
+                "description": "Lists online services associated with the Revenue and Disaster Management Department."
+              },
+              "/services/service_list.php?dep_id=Mjg=": {
+                "description": "Lists online services associated with the School Education Department."
+              },
+              "/services/service_list.php?dep_id=MQ==": {
+                "description": "Lists online services associated with the Social Justice Department."
+              },
+              "/services/service_list.php?dep_id=MzA=": {
+                "description": "Lists online services associated with the Social Welfare and Women Empowerment Department."
+              },
+              "/services/service_list.php?dep_id=MzI=": {
+                "description": "Lists online services associated with the Tourism, Culture and Special Initiatives Department."
+              },
+              "/services/service_list.php?dep_id=MzM=": {
+                "description": "Lists online services associated with the Transport Department."
+              }
+            }
+          },
+          "/services/contact_directory.php": {
+            "description": "Provides a directory of government offices, departments, administrative organizations and related contact information. Supports citizens seeking contact details for government institutions."
+          },
+          "/services/job_opportunity.php": {
+            "description": "Provides government employment information, job opportunities, recruitment announcements, vacancies and related employment notices."
+          },
+          "/services/impweb_view.php?dep_id=All": {
+            "description": "Displays a consolidated directory of important government websites and public-resource links across departments and organizations. The dep_id parameter indicates a broad or all-departments listing."
+          },
+          "/services/census/": {
+            "description": "Provides access to census-related information, population statistics, census publications and relevant census resources."
+          },
+          "/services/statistics/": {
+            "description": "Provides access to statistical information and datasets related to Tamil Nadu, including demographic, economic, social and administrative statistics where available."
+          },
+          "/services/employment.php": {
+            "description": "Provides employment-related information and resources for citizens, including employment services, opportunities and relevant employment-related government information."
+          },
+          "/services/grievances.php": {
+            "description": "Provides access to grievance redressal resources, complaint portals and information about submitting grievances to relevant government authorities."
+          },
+          "/services/formdept_list.php": {
+            "description": "Displays a departmental directory of downloadable and online government forms. Enables citizens to browse forms associated with individual departments."
+          },
+          "/services/rti/": {
+            "description": "Provides access to Right to Information-related resources, departmental RTI information, contact details and information about RTI administration."
+          },
+          "/services/mobileappform.php": {
+            "description": "Provides information about government mobile applications and related app resources, enabling users to discover mobile-based public services."
+          }
+        }
+      },
+
+      "/news-events/": {
+        "description": "Section containing government news, official announcements, media updates and public information about government activities and events.",
+        "children": {
+          "/news-events/press_release.php": {
+            "description": "Displays official government press releases, public announcements, news statements and media-related communications issued by the government."
+          }
+        }
+      },
+
+      "/interact-with-government/": {
+        "description": "Section supporting citizen participation, public engagement, interaction and communication with government through participatory tools.",
+        "children": {
+          "/interact-with-government/poll.php": {
+            "description": "Provides public opinion polls and participation mechanisms that allow users to respond to government-related questions or surveys."
+          },
+          "/interact-with-government/discuss.php": {
+            "description": "Provides a public discussion or consultation platform where users may participate in discussions and share views on government-related topics."
+          }
+        }
+      },
+
+      "/others/": {
+        "description": "Section containing miscellaneous website resources, updates, support information, public notices, website navigation tools and feedback facilities.",
+        "children": {
+          "/others/whatsnew.php?year=MjAyNA==": {
+            "description": "Displays website updates and newly published content associated with the selected year. The year parameter controls the update period being displayed."
+          },
+          "/others/help_desk.php": {
+            "description": "Provides help desk information, support contacts and assistance resources for users seeking help with government website content or related services."
+          },
+          "/others/holiday.php": {
+            "description": "Displays the official government holiday list and related holiday information for the applicable calendar year."
+          },
+          "/others/sitemap.php": {
+            "description": "Displays the website sitemap, providing a structured overview of website sections, pages and navigation paths."
+          },
+          "/others/feedback.php": {
+            "description": "Provides a feedback submission mechanism through which users can share comments, suggestions or feedback about the website and its content."
+          }
+        }
+      },
+
+      "/csc-login/": {
+        "description": "Provides access to the Common Service Centre login or related CSC access portal, intended for authorized users or service centre operators."
+      }
+    }
+
+}
+}
