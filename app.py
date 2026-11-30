@@ -1,37 +1,23 @@
-"""Bol Seva - voice navigator prototype (Streamlit host).
+"""Bol Seva - voice navigator prototype (Vercel + Streamlit host).
 
 The whole experience lives in stage.html (one full-viewport component):
 iframe "browser" + minimised voice bar/popup.
 Speech-to-text and text-to-speech use the browser's Web Speech API.
 The transcript goes to OpenRouter, which routes the path tree in path.json and returns {id, path, speech}.
 """
+from http.server import BaseHTTPRequestHandler
 import json
 import os
 from pathlib import Path
 
-import streamlit as st
-import streamlit.components.v1 as components
-from dotenv import load_dotenv
+BASE = Path(__file__).resolve().parent
 
-BASE = Path(__file__).parent
-load_dotenv(BASE / ".env")
+try:
+    from dotenv import load_dotenv
 
-st.set_page_config(page_title="Bol Seva", layout="wide", initial_sidebar_state="collapsed")
-
-# Strip Streamlit chrome so the stage fills the window.
-st.markdown(
-    """
-    <style>
-      header, footer, #MainMenu, [data-testid="stToolbar"],
-      [data-testid="stDecoration"], [data-testid="stStatusWidget"] {display:none !important}
-      .stApp {background:#191919}
-      .block-container {padding:0 !important; max-width:100% !important}
-      [data-testid="stVerticalBlock"] {gap:0 !important}
-      iframe[srcdoc] {height:100vh !important; display:block; border:0}
-    </style>
-    """,
-    unsafe_allow_html=True,
-)
+    load_dotenv(BASE / ".env")
+except ImportError:
+    pass
 
 
 def load_catalog() -> list[dict]:
@@ -67,17 +53,60 @@ def load_catalog() -> list[dict]:
     return entries
 
 
-catalog = load_catalog()
+def build_html() -> str:
+    """Build the full stage.html page with runtime config injected."""
+    config = {
+        "key": os.getenv("OPENROUTER_API_KEY", ""),
+        "model": os.getenv("OPENROUTER_MODEL", "openai/gpt-4o-mini"),
+        "home": "/",
+        "catalog": load_catalog(),
+    }
+    html = (BASE / "stage.html").read_text(encoding="utf-8")
+    # "</" escaped so nothing in the JSON can close the script tag early.
+    return html.replace("__CONFIG__", json.dumps(config).replace("</", "<\\/"))
 
-config = {
-    "key": os.getenv("OPENROUTER_API_KEY", ""),
-    "model": os.getenv("OPENROUTER_MODEL", "openai/gpt-4o-mini"),
-    "home": "/",
-    "catalog": catalog,
-}
 
-html = (BASE / "stage.html").read_text(encoding="utf-8")
-# "</" escaped so nothing in the JSON can close the script tag early.
-html = html.replace("__CONFIG__", json.dumps(config).replace("</", "<\\/"))
+class handler(BaseHTTPRequestHandler):
+    """Vercel Python serverless entrypoint serving stage.html."""
 
-components.html(html, height=900, scrolling=False)
+    def do_GET(self) -> None:
+        body = build_html().encode("utf-8")
+        self.send_response(200)
+        self.send_header("Content-Type", "text/html; charset=utf-8")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+
+def _running_in_streamlit() -> bool:
+    try:
+        from streamlit.runtime.scriptrunner import get_script_run_ctx
+
+        return get_script_run_ctx() is not None
+    except Exception:
+        return False
+
+
+def _run_streamlit() -> None:
+    import streamlit as st
+    import streamlit.components.v1 as components
+
+    st.set_page_config(page_title="Bol Seva", layout="wide", initial_sidebar_state="collapsed")
+    st.markdown(
+        """
+        <style>
+          header, footer, #MainMenu, [data-testid="stToolbar"],
+          [data-testid="stDecoration"], [data-testid="stStatusWidget"] {display:none !important}
+          .stApp {background:#191919}
+          .block-container {padding:0 !important; max-width:100% !important}
+          [data-testid="stVerticalBlock"] {gap:0 !important}
+          iframe[srcdoc] {height:100vh !important; display:block; border:0}
+        </style>
+        """,
+        unsafe_allow_html=True,
+    )
+    components.html(build_html(), height=900, scrolling=False)
+
+
+if _running_in_streamlit():
+    _run_streamlit()
