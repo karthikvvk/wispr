@@ -398,8 +398,93 @@
         );
       }
 
+      function splitTopLevelCommas(text) {
+        const items = [];
+        let buf = "",
+          depth = 0;
+        for (const ch of text) {
+          if (ch === "(") depth++;
+          else if (ch === ")" && depth > 0) depth--;
+          if (ch === "," && depth === 0) {
+            if (buf.trim()) items.push(buf.trim());
+            buf = "";
+          } else {
+            buf += ch;
+          }
+        }
+        if (buf.trim()) items.push(buf.trim());
+        return items.map((s) => s.replace(/^and\s+/i, "").replace(/\.$/, "").trim()).filter(Boolean);
+      }
+
+      function formatDescription(raw) {
+        let s = (raw || "").trim();
+        let badge = "";
+        const tagMatch = s.match(/^\[([^\]]+)\]\s*/);
+        if (tagMatch) {
+          badge = tagMatch[1].split("—")[0].trim().replace(/\s*\/\s*/g, " · ");
+          s = s.slice(tagMatch[0].length).trim();
+        }
+
+        // Remove internal AI routing sentences
+        s = s
+          .replace(/\b(?:CRITICAL\s+)?ROUTING TWIST:[\s\S]*?(?=\b(?:Best default route|Route here|Route queries|Searchable|Official|Welfare|Online|Do NOT|If the citizen|\(Note:)|$)/gi, "")
+          .replace(/\bAI ROUTING (?:GUIDE|RULE):[\s\S]*$/gi, "")
+          .replace(/\bDo NOT (?:route|default)[\s\S]*?(?=\b(?:If the citizen|\(Note:)|$)/gi, "")
+          .replace(/\bIf the citizen instead[\s\S]*?(?=\b\(|$)/gi, "")
+          .replace(/\bNOT for [^.]*\./gi, "")
+          .replace(/\s{2,}/g, " ")
+          .trim();
+
+        let note = "";
+        const noteMatch = s.match(/\(Note:\s*([^)]+)\)\s*$/i);
+        if (noteMatch) {
+          note = noteMatch[1].trim();
+          s = s.slice(0, noteMatch.index).trim();
+        }
+
+        // Split summary vs bulleted topics at "covering:", "relating to:", "claim:", "pay):"
+        let summary = s;
+        let topics = [];
+        const splitMatch = s.match(
+          /^(.*?)(?:\b(?:Best default route|Route here)[^:]*:\s*|\b(?:covering|relating to):\s*)([\s\S]+)$/i,
+        );
+        if (splitMatch) {
+          summary = splitMatch[1]
+            .replace(/\b(?:Best default route|Route here)[^.]*$/i, "")
+            .trim();
+          const listPart = splitMatch[2].replace(/\.\s*$/, "").trim();
+          topics = splitTopLevelCommas(listPart);
+        }
+
+        // Clean any leftover "Route here ..." lead-in inside summary
+        summary = summary
+          .replace(/\bRoute (?:here|directly) (?:when|for|if|only)[^.]*\.\s*/gi, "")
+          .trim();
+
+        if (!summary && topics.length === 0) summary = raw;
+        return { badge, summary, topics, note };
+      }
+
+      function renderTopicItem(item) {
+        const idx = item.indexOf("(");
+        if (idx > 2 && item.endsWith(")")) {
+          const title = item.slice(0, idx).trim();
+          const detail = item.slice(idx + 1, -1).trim();
+          return `<li><strong>${esc(title)}</strong><span class="sub"> — ${esc(detail)}</span></li>`;
+        }
+        return `<li>${esc(item)}</li>`;
+      }
+
       function renderPage(entry) {
         const heading = displayUrlFor(entry.path);
+        const { badge, summary, topics, note } = formatDescription(entry.description);
+        const badgeHtml = badge ? `<div class="badge">${esc(badge)}</div>` : "";
+        const summaryHtml = summary ? `<p class="summary">${esc(summary)}</p>` : "";
+        const topicsHtml = topics.length
+          ? `<div class="section-label">Key Topics & Services</div><ul>${topics.map(renderTopicItem).join("")}</ul>`
+          : "";
+        const noteHtml = note ? `<p class="note">Note: ${esc(note)}</p>` : "";
+
         return `<!doctype html>
 <html lang="en">
   <head>
@@ -416,7 +501,7 @@
       main {
         max-width: 760px;
         margin: 0 auto;
-        padding: clamp(24px, 5vw, 56px) clamp(18px, 4vw, 36px);
+        padding: clamp(24px, 5vw, 48px) clamp(18px, 4vw, 36px) 120px;
       }
       h1 {
         font-size: clamp(16px, 2.2vw, 22px);
@@ -425,20 +510,70 @@
         word-break: break-word;
         line-height: 1.4;
         padding-bottom: 14px;
-        margin-bottom: 18px;
+        margin-bottom: 16px;
         border-bottom: 1px solid #e5e7eb;
       }
-      p {
-        font-size: clamp(15px, 1.8vw, 18px);
-        line-height: 1.7;
+      .badge {
+        display: inline-block;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: #9a3412;
+        background: #fff7ed;
+        border: 1px solid #fed7aa;
+        border-radius: 999px;
+        padding: 4px 10px;
+        margin-bottom: 14px;
+      }
+      .summary {
+        font-size: clamp(15px, 1.8vw, 17px);
+        line-height: 1.65;
+        color: #1f2937;
+        margin-bottom: 18px;
+      }
+      .section-label {
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: #6b7280;
+        margin: 18px 0 10px;
+      }
+      ul {
+        padding-left: 20px;
+        display: grid;
+        gap: 8px;
+      }
+      li {
+        font-size: 15px;
+        line-height: 1.55;
         color: #374151;
+      }
+      li strong {
+        color: #111827;
+        font-weight: 600;
+      }
+      li .sub {
+        color: #4b5563;
+      }
+      .note {
+        margin-top: 18px;
+        font-size: 13px;
+        line-height: 1.5;
+        color: #6b7280;
+        padding-top: 12px;
+        border-top: 1px solid #f3f4f6;
       }
     </style>
   </head>
   <body>
     <main>
       <h1>${esc(heading)}</h1>
-      <p>${esc(entry.description)}</p>
+      ${badgeHtml}
+      ${summaryHtml}
+      ${topicsHtml}
+      ${noteHtml}
     </main>
   </body>
 </html>`;
