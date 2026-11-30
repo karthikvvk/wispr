@@ -61,9 +61,12 @@ def build_html() -> str:
         "home": "/",
         "catalog": load_catalog(),
     }
+    demo_path = BASE / "eb_autofill_demo.js"
+    demo_js = demo_path.read_text(encoding="utf-8") if demo_path.exists() else ""
     html = (BASE / "stage.html").read_text(encoding="utf-8")
-    # "</" escaped so nothing in the JSON can close the script tag early.
-    return html.replace("__CONFIG__", json.dumps(config).replace("</", "<\\/"))
+    # "</" escaped so nothing in injected scripts or JSON can close the script tag early.
+    html = html.replace("__CONFIG__", json.dumps(config).replace("</", "<\\/"))
+    return html.replace("__DEMO_MODULE__", demo_js.replace("</", "<\\/"))
 
 
 class handler(BaseHTTPRequestHandler):

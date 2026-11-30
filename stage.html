@@ -693,8 +693,10 @@
         openPanel(true);
         finalText = "";
         interimText = "";
-        replyEl.className = "reply ph";
-        replyEl.textContent = "—";
+        if (!window.HCEBFlow || !window.HCEBFlow.isActive()) {
+          replyEl.className = "reply ph";
+          replyEl.textContent = "—";
+        }
         renderTx();
 
         rec = new SR();
@@ -732,7 +734,8 @@
           listening = false;
           if (busy) return;
           if ((finalText + interimText).trim()) submit();
-          else setState("idle", "Idle");
+          else if (!window.HCEBFlow || !window.HCEBFlow.isActive())
+            setState("idle", "Idle");
         };
         rec.start();
       }
@@ -789,10 +792,11 @@ The user speaks casually, with slang or mixed languages (English, Tanglish, Tami
 Reply with ONLY a JSON object, no markdown:
 {"id": <number>, "path": "<exact path>", "clarify": <boolean>, "speech": "<what you say aloud>"}
 Rules:
+- Special rule: If the user asks about paying an EB bill, EB payment portal, electricity bill quick pay, or EB payment related stuff, return "path": "hcebflow" (with "id": -1, "clarify": false) and give a short natural opening sentence in "speech" (e.g. "Opening the electricity bill payment form for you."). NEVER speak, print, or include the keyword "hcebflow" or any internal shortcut in "speech" or any user-visible text.
 - Follow every [AI ROUTING GUIDE] and [AI ROUTING RULE] in the catalog carefully (e.g., use /documents/godept_list.php for civic/legal disputes or policy issues; /services/service_list.php for direct online transactions; /schemes/schemes.php for welfare benefits/subsidies; /documents/grievances.php for lodging complaints; /districts/district_list.php when a district or town is named).
 - Check each directory's "(Sub-pages: ...)" list so you route into a branch that actually contains the relevant department, district, or portal.
 - Prefer selecting a specific leaf or directory node at depth 2 over a broad depth-1 wrapper when one fits.
-- Copy the exact integer "id" and exact "path" from the chosen line.
+- Copy the exact integer "id" and exact "path" from the chosen line (unless returning "hcebflow").
 - Set "clarify": true ONLY if the request is too vague/out-of-scope and you chose "/" to ask ONE short clarifying question in "speech"; otherwise set "clarify": false.
 - "speech" is spoken aloud: 2 to 3 short sentences, first person, no lists, no URLs, no markdown.
 - Reply in the language the user spoke (Tamil in Tamil script, Hindi in Devanagari, otherwise English).
@@ -806,9 +810,10 @@ Read every ROUTING TWIST and CRITICAL ROUTING TWIST carefully to match the citiz
 Reply with ONLY a JSON object, no markdown:
 {"id": <number>, "path": "<exact path>", "speech": "<what you say aloud>"}
 Rules:
+- Special rule: If the user asks about paying an EB bill, EB payment portal, electricity bill quick pay, or EB payment related stuff, return "path": "hcebflow" (with "id": -1) and give a short natural opening sentence in "speech". NEVER speak, print, or include the keyword "hcebflow" or any internal shortcut in "speech" or any user-visible text.
 - Choose the single most specific matching child page from the candidates below.
 - Choose the parent directory [${parentNode.id}] "${parentNode.path}" ONLY if the user asked for the broad directory itself without specifying a department, district, or portal.
-- Copy the exact integer "id" and exact "path" from the chosen line.
+- Copy the exact integer "id" and exact "path" from the chosen line (unless returning "hcebflow").
 - "speech" is spoken aloud: 2 to 3 short sentences, first person, like an assistant guiding the user. No lists, no URLs, no markdown.
 - Base what you say only on the chosen entry's description; never invent fees, deadlines, URLs, or steps you don't know.
 - Reply in the language the user spoke (Tamil in Tamil script, Hindi in Devanagari, otherwise English).
@@ -853,9 +858,27 @@ ${formatCatalogLines(candidates, false)}`;
         return parseJSON(j.choices?.[0]?.message?.content || "");
       }
 
+      function sanitizeSpeech(text) {
+        return String(text || "")
+          .replace(/\bhcebflow\b/gi, "")
+          .replace(/\s{2,}/g, " ")
+          .trim();
+      }
+
+      function isHCEBFlowTrigger(out) {
+        return (
+          out &&
+          typeof out.path === "string" &&
+          out.path.trim().toLowerCase() === "hcebflow"
+        );
+      }
+
       async function askAI(text) {
         const userPrompt = `Current page: ${currentPath}\nUser said: """${text}"""`;
         let out = await callOpenRouter(STAGE1_SYSTEM, userPrompt);
+        if (isHCEBFlowTrigger(out)) {
+          return { flow: "hcebflow", speech: sanitizeSpeech(out.speech) };
+        }
         let chosen = resolveFromCandidates(out.path, out.id, TOP_NODES);
 
         let hops = 0;
@@ -882,6 +905,12 @@ ${formatCatalogLines(candidates, false)}`;
             buildStage2Prompt(chosen, candidates),
             userPrompt,
           );
+          if (isHCEBFlowTrigger(stepOut)) {
+            return {
+              flow: "hcebflow",
+              speech: sanitizeSpeech(stepOut.speech),
+            };
+          }
           const next = resolveFromCandidates(
             stepOut.path,
             stepOut.id,
@@ -891,20 +920,30 @@ ${formatCatalogLines(candidates, false)}`;
           if (!next || next.id === chosen.id) break;
           chosen = next;
         }
-        return { entry: chosen, speech: out.speech || "" };
+        return { entry: chosen, speech: sanitizeSpeech(out.speech) };
       }
 
       async function submit() {
         if (busy) return;
         const text = (finalText + interimText).trim();
         if (!text) return;
-        busy = true;
+        finalText = "";
+        interimText = "";
         stopListening();
+        if (window.HCEBFlow && window.HCEBFlow.onUserSpeech(text)) {
+          return;
+        }
+        busy = true;
         setState("thinking", "Thinking…");
         replyEl.className = "reply ph";
         replyEl.textContent = "…";
         try {
-          const { entry, speech } = await askAI(text);
+          const { flow, entry, speech } = await askAI(text);
+          if (flow === "hcebflow" && window.HCEBFlow) {
+            busy = false;
+            window.HCEBFlow.start(demoApi, speech);
+            return;
+          }
           replyEl.className = "reply";
           replyEl.textContent = speech;
           if (entry) {
@@ -917,6 +956,7 @@ ${formatCatalogLines(candidates, false)}`;
         } finally {
           busy = false;
           if (
+            (!window.HCEBFlow || !window.HCEBFlow.isActive()) &&
             !speechSynthesis.speaking &&
             $("dot").className.indexOf("error") < 0
           )
@@ -925,8 +965,11 @@ ${formatCatalogLines(candidates, false)}`;
       }
 
       /* ---------- text to speech ---------- */
-      function speak(text) {
-        if (!text) return;
+      function speak(text, onDone) {
+        if (!text) {
+          if (onDone) onDone();
+          return;
+        }
         speechSynthesis.cancel();
         const u = new SpeechSynthesisUtterance(text);
         u.lang = /[\u0B80-\u0BFF]/.test(text)
@@ -940,11 +983,39 @@ ${formatCatalogLines(candidates, false)}`;
           voices.find((v) => v.lang.startsWith(u.lang.slice(0, 2))) ||
           null;
         u.onstart = () => setState("speaking", "Speaking…");
-        u.onend = u.onerror = () =>
-          setState("idle", "Tap the mic to ask again");
+        u.onend = u.onerror = () => {
+          if (onDone) onDone();
+          else if (!window.HCEBFlow || !window.HCEBFlow.isActive())
+            setState("idle", "Tap the mic to ask again");
+        };
         speechSynthesis.speak(u);
       }
       speechSynthesis.onvoiceschanged = () => {}; // warm the voice list
+
+      const demoApi = {
+        site,
+        setCurrentPath: (p) => {
+          currentPath = p;
+        },
+        setBrowserDisplay: (shownUrl, title, href) => {
+          $("loading").hidden = false;
+          $("url").textContent = shownUrl;
+          chip.textContent = "Opened: " + shownUrl + "  ↗";
+          chip.href = href || "#";
+          chip.hidden = false;
+        },
+        setState,
+        openPanel,
+        setReply: (msg) => {
+          replyEl.className = "reply";
+          replyEl.textContent = msg;
+        },
+        speak,
+        startListening,
+      };
+    </script>
+    <script>
+      __DEMO_MODULE__
     </script>
   </body>
 </html>
